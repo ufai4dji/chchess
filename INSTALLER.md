@@ -103,7 +103,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\build_instal
 - сохраняет постоянный `AppId`, поэтому новая версия обновляет прежнюю;
 - не включает сохранения и настройки в установщик и не удаляет их при деинсталляции.
 
-При выпуске новой версии измените `#define MyAppVersion` в [`chchess.iss`](packaging/chchess.iss), `FileVersion`/`ProductVersion` в [`packaging/version_info.txt`](packaging/version_info.txt) и версию ZIP в `build_exe.ps1` и workflow, затем пересоберите приложение и установщик. `AppId` оставляйте прежним. Версия установщика читается из `chchess.iss`, а `SHA256SUMS.txt` создаётся заново при каждой сборке и в Git не хранится.
+При выпуске новой версии измените `#define MyAppVersion` в [`chchess.iss`](packaging/chchess.iss), `FileVersion`/`ProductVersion` в [`packaging/version_info.txt`](packaging/version_info.txt) и версию ZIP в `build_exe.ps1`, затем пересоберите приложение и установщик. `AppId` оставляйте прежним. Версия установщика читается из `chchess.iss`, а `SHA256SUMS.txt` создаётся заново при каждой сборке и в Git не хранится.
 
 ## Частые проблемы
 
