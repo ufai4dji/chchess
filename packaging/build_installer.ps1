@@ -102,7 +102,7 @@ try {
     Pop-Location
 }
 
-$Artifact = Join-Path $Root ("dist\ch" + $Infinity + "ss-setup-" + $Version + ".exe")
+$Artifact = Join-Path $Root ("dist\chchess-setup-" + $Version + ".exe")
 if (-not (Test-Path -LiteralPath $Artifact -PathType Leaf)) {
     throw "Compiler finished without producing the expected file: $Artifact"
 }
@@ -110,7 +110,7 @@ if (-not (Test-Path -LiteralPath $Artifact -PathType Leaf)) {
 $Item = Get-Item -LiteralPath $Artifact
 $Hash = (Get-FileHash -LiteralPath $Artifact -Algorithm SHA256).Hash.ToLowerInvariant()
 $ChecksumLines = @($Hash + "  " + $Item.Name)
-$PortableZip = Join-Path $Root ("dist\ch" + $Infinity + "ss-portable-" + $Version + ".zip")
+$PortableZip = Join-Path $Root ("dist\chchess-portable-" + $Version + ".zip")
 if (Test-Path -LiteralPath $PortableZip -PathType Leaf) {
     $PortableItem = Get-Item -LiteralPath $PortableZip
     $PortableHash = (Get-FileHash -LiteralPath $PortableZip -Algorithm SHA256).Hash.ToLowerInvariant()

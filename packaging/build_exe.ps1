@@ -6,7 +6,7 @@ Build the portable ch∞ss folder with all runtime dependencies for Windows x64.
 Creates an isolated .venv-build environment when needed, installs PyInstaller,
 Pillow and pygame-ce, regenerates the icon, and runs PyInstaller.
 The finished application is placed in dist\ch∞ss and archived as
-dist\ch∞ss-portable-<version>.zip. The installer packages the same folder.
+dist\chchess-portable-<version>.zip. The installer packages the same folder.
 
 If Windows blocks local scripts, run:
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File packaging\build_exe.ps1
@@ -67,7 +67,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $Internal "assets\engine\fairy-stock
 $VersionMatch = Select-String -LiteralPath (Join-Path $PSScriptRoot "version_info.txt") -Pattern 'StringStruct\("ProductVersion",\s*"([^"]+)"\)' | Select-Object -First 1
 if (-not $VersionMatch) { throw "Could not read ProductVersion from packaging\version_info.txt." }
 $Version = $VersionMatch.Matches[0].Groups[1].Value
-$Zip = Join-Path $Dist ("ch" + $Infinity + "ss-portable-" + $Version + ".zip")
+$Zip = Join-Path $Dist ("chchess-portable-" + $Version + ".zip")
 if (Test-Path -LiteralPath $Zip) { Remove-Item -LiteralPath $Zip -Force }
 Compress-Archive -LiteralPath $AppDir -DestinationPath $Zip -CompressionLevel Optimal
 if (-not (Test-Path -LiteralPath $Zip -PathType Leaf)) { throw "Could not create the portable ZIP archive." }

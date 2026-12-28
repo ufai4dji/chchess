@@ -41,6 +41,7 @@ WM_KEYDOWN = 0x0100
 WM_KEYUP = 0x0101
 VK_RETURN = 0x0D
 VK_HOME = 0x24
+VK_TAB = 0x09
 TH32CS_SNAPPROCESS = 0x00000002
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
 INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
@@ -276,12 +277,14 @@ def run(work_dir: Path, exe: Path, screenshots: Path | None, keep: bool) -> dict
         # поэтому сначала принудительно выбираем START (Home), затем Enter.
         _press(hwnd, VK_HOME)
         _press(hwnd, VK_RETURN)
-        time.sleep(0.6)
+        time.sleep(0.8)
         if screenshots:
             _screenshot(screenshots / "exe-02-side-select.png", hwnd)
-        # Кликаем карточку «ЧЁРНЫЕ» (её центр — 770, 480). Это надёжнее
-        # стрелки: клик не зависит от того, как SDL разбирает extended-key.
-        _click(hwnd, 770, 480)
+        # На экране выбора стороны Home выбирает «БЕЛЫЕ», Tab переводит фокус
+        # на «ЧЁРНЫЕ», Enter подтверждает. Это не зависит от позиции курсора.
+        _press(hwnd, VK_HOME)
+        _press(hwnd, VK_TAB)
+        _press(hwnd, VK_RETURN)
 
         save_path = local_appdata / TITLE / "savegame.json"
         saved = _wait_save(save_path, timeout=15)

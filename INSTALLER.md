@@ -9,13 +9,13 @@
 | Что | Где |
 |---|---|
 | Переносимая версия | папка `dist\ch∞ss`; запускать `dist\ch∞ss\ch∞ss.exe` **вместе с** соседней папкой `_internal` |
-| Портативный архив | `dist\ch∞ss-portable-1.0.1.zip` |
+| Портативный архив | `dist\chchess-portable-1.0.1.zip` |
 | Исходная сборка PyInstaller | [`packaging/chchess.spec`](packaging/chchess.spec) |
 | Скрипт сборки переносимой версии | [`packaging/build_exe.ps1`](packaging/build_exe.ps1) |
 | Конфигурация установщика для Inno Setup 7 | [`packaging/chchess.iss`](packaging/chchess.iss) |
 | Скрипт сборки установщика | [`packaging/build_installer.ps1`](packaging/build_installer.ps1) |
 | Автотест запуска и движка | [`packaging/smoke_test_exe.py`](packaging/smoke_test_exe.py) |
-| Итоговый установщик | `dist\ch∞ss-setup-1.0.1.exe` |
+| Итоговый установщик | `dist\chchess-setup-1.0.1.exe` |
 | Контрольные суммы установщика и ZIP | `dist\SHA256SUMS.txt` |
 | Настройки и сохранения игры | `%LOCALAPPDATA%\ch∞ss` |
 
@@ -29,7 +29,7 @@
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\build_exe.ps1
 ```
 
-Скрипт создаёт окружение `.venv-build`, ставит закреплённые в [`packaging/requirements-build.txt`](packaging/requirements-build.txt) PyInstaller, Pillow и pygame-ce, перерисовывает иконку и запускает PyInstaller. Затем он проверяет наличие `_internal\SDL2.dll`, `_internal\python315.dll`, `_internal\base_library.zip` и встроенного Fairy-Stockfish, создаёт `dist\ch∞ss-portable-1.0.1.zip` и печатает размеры. В результате должна появиться такая структура:
+Скрипт создаёт окружение `.venv-build`, ставит закреплённые в [`packaging/requirements-build.txt`](packaging/requirements-build.txt) PyInstaller, Pillow и pygame-ce, перерисовывает иконку и запускает PyInstaller. Затем он проверяет наличие `_internal\SDL2.dll`, `_internal\python315.dll`, `_internal\base_library.zip` и встроенного Fairy-Stockfish, создаёт `dist\chchess-portable-1.0.1.zip` и печатает размеры. В результате должна появиться такая структура:
 
 ```text
 dist\ch∞ss\
@@ -78,7 +78,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\build_instal
 
 ## Шаг 4. Проверьте установщик
 
-1. Запустите `dist\ch∞ss-setup-1.0.1.exe` и пройдите мастер. При желании отметьте «Создать значок на рабочем столе».
+1. Запустите `dist\chchess-setup-1.0.1.exe` и пройдите мастер. При желании отметьте «Создать значок на рабочем столе».
 2. Запустите игру из меню «Пуск» или с рабочего стола. Убедитесь, что появляется главное меню, **START** открывает выбор стороны, а Fairy Stockfish отвечает на ход.
 3. Проверьте, что установленная папка содержит `ch∞ss.exe` **и** `_internal\SDL2.dll`, `_internal\python315.dll`, `_internal\assets\engine\fairy-stockfish_x86-64-modern.exe`. Это и есть все зависимости игры; отдельные Python или pygame не требуются.
 4. Закройте и снова откройте игру: незавершённая партия должна предлагаться для продолжения. Данные лежат в `%LOCALAPPDATA%\ch∞ss` (`preferences.json`, `savegame.json`).
@@ -86,7 +86,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\build_instal
 6. Сверьте SHA-256 установщика и ZIP со строками `dist\SHA256SUMS.txt`:
 
    ```powershell
-   Get-FileHash -LiteralPath '.\dist\ch∞ss-setup-1.0.1.exe' -Algorithm SHA256
+   Get-FileHash -LiteralPath '.\dist\chchess-setup-1.0.1.exe' -Algorithm SHA256
    Get-Content -LiteralPath '.\dist\SHA256SUMS.txt'
    ```
 
